@@ -22,19 +22,23 @@ const reportPath = path.join(directory,'report.json');
 function run(label, executable, args) {
   const log = path.join(directory, String(report.checks.length).padStart(2,'0')+'.log');
   const fd = fs.openSync(log,'w');
+  const stderrLog = log + '.stderr';
+  const stderrFd = fs.openSync(stderrLog,'w');
   const begin = Date.now();
   let result;
-  try { result = spawnSync(executable,args,{cwd:root,stdio:['ignore',fd,fd]}); }
-  finally { fs.closeSync(fd); }
+  try { result = spawnSync(executable,args,{cwd:root,stdio:['ignore',fd,stderrFd]}); }
+  finally { fs.closeSync(fd); fs.closeSync(stderrFd); }
   const output = fs.readFileSync(log,'utf8').replace(/\r\n/g,'\n');
+  const diagnostics = fs.readFileSync(stderrLog,'utf8');
+  if (diagnostics) process.stderr.write(diagnostics);
   const ok = !result.error && result.status === 0;
   const count = output.match(/Total tests:\s*(\d+),\s*passed:\s*(\d+),\s*failed:\s*(\d+)/);
   report.checks.push({ label, command:[executable,...args], status:ok?'passed':'failed',
-    exitCode:result.status, durationMs:Date.now()-begin,
+    exitCode:result.status, durationMs:Date.now()-begin, stderrLog:path.basename(stderrLog),
     ...(count?{tests:{total:Number(count[1]),passed:Number(count[2]),failed:Number(count[3])}}:{}) });
   fs.writeFileSync(reportPath,JSON.stringify(report,null,2)+'\n');
   console.log(`${ok?'PASS':'FAIL'} ${label}`);
-  if (!ok) throw new Error(result.error?.message ?? output.slice(-5000));
+  if (!ok) throw new Error(result.error?.message ?? (output + diagnostics).slice(-5000));
   return output;
 }
 try {

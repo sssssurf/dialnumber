@@ -99,5 +99,13 @@
         "licenses/libphonenumber-js-MIT.txt"
       ]
     }
-  ]
+  ],
+  "toolchainCompatibilityRepair": {
+    "observedCiCompiler": "v1.0.0-rc1+3c0520448",
+    "initialRun": "https://github.com/sssssurf/dialnumber/actions/runs/45821328264",
+    "initialFailure": "Combined stderr with stdout caused deprecation diagnostics to be compared with program output. Core target tests passed.",
+    "repair": "Separate program stdout and toolchain stderr in documentation, semantic, acceptance and registry-consumer validation. Retain diagnostics and exit-code checks.",
+    "runtimeSourceChanged": false,
+    "publishedVersionChanged": false
+  }
 }

@@ -45,7 +45,8 @@ async function readDoc(rel) {
 }
 
 /**
- * Run a command from the repo root and return its combined output.
+ * Return program stdout, keeping compiler diagnostics on stderr. Toolchain
+ * warnings must stay visible without becoming part of a documented result.
  *
  * Output is captured through a shell redirection into a scratch file rather than
  * a pipe. Passing explicit file descriptors works in the development sandbox
@@ -55,11 +56,14 @@ function run(file, args) {
   const outFile = path.join(SCRATCH, `out-${scratchSeq++}.txt`);
   // File descriptors avoid named pipes and shell interpretation of URI text.
   const fd = openSync(outFile, 'w');
+  const errFile = outFile + '.stderr';
+  const errFd = openSync(errFile, 'w');
   let res;
   try {
-    res = spawnSync(file, args, { cwd: ROOT, stdio: ['ignore', fd, fd] });
+    res = spawnSync(file, args, { cwd: ROOT, stdio: ['ignore', fd, errFd] });
   } finally {
     closeSync(fd);
+    closeSync(errFd);
   }
   if (res.error) {
     return { failed: true, code: null, out: `spawn error: ${res.error.message}` };
@@ -71,7 +75,10 @@ function run(file, args) {
     out = '';
   }
   rmSync(outFile, { force: true });
-  return res.status === 0 ? out : { failed: true, code: res.status, out };
+  const diagnostics = readFileSync(errFile, 'utf8');
+  rmSync(errFile, { force: true });
+  if (diagnostics) process.stderr.write(diagnostics);
+  return res.status === 0 ? out : { failed: true, code: res.status, out: out + diagnostics };
 }
 
 function lines(text) {
