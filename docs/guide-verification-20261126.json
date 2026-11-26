@@ -1,0 +1,103 @@
+{
+  "schema": 1,
+  "date": "2026-11-26",
+  "module": "sssssurf/dialnumber",
+  "version": "0.13.0",
+  "guideSource": "Nine acceptance requirements supplied by the participant on 2026-11-26",
+  "engineeringReview": "verified against available execution and repository evidence",
+  "formPolicy": "Applicants who have passed application review do not need to submit another form before acceptance; keep development on GitHub.",
+  "organizerAcceptance": "No new approval is inferred or claimed.",
+  "criteria": [
+    {
+      "id": 1,
+      "status": "verified",
+      "evidence": [
+        "moon.mod",
+        "MoonBit runtime and CLI source"
+      ],
+      "measuredMoonc": "v0.10.21+06da1ed44",
+      "requiredMooncMinimum": "0.10.16"
+    },
+    {
+      "id": 2,
+      "status": "verified",
+      "repository": "https://github.com/sssssurf/dialnumber",
+      "publicRepositoryApiCheck": true,
+      "checkedSourceCommitBeforeDocumentationUpdate": "520320cb0e57d5e9a19027e863f18c4aacd60445"
+    },
+    {
+      "id": 3,
+      "status": "verified",
+      "evidence": [
+        "documented runtime modules",
+        "public API regression examples",
+        "core tests"
+      ],
+      "scope": "Declared functionality with published limitations; not a claim of universal reference parity."
+    },
+    {
+      "id": 4,
+      "status": "verified",
+      "command": "node scripts/check-docs.mjs",
+      "documentedCommandSnapshots": 13
+    },
+    {
+      "id": 5,
+      "status": "verified",
+      "evidence": [
+        ".github/workflows/ci.yml"
+      ],
+      "previousPassingRunCheckedOn20261126": "https://github.com/sssssurf/dialnumber/actions/runs/44445262854",
+      "latestCi": "https://github.com/sssssurf/dialnumber/actions",
+      "targets": [
+        "js",
+        "wasm",
+        "wasm-gc",
+        "native"
+      ]
+    },
+    {
+      "id": 6,
+      "status": "verified",
+      "commands": [
+        "moon run --target js examples/basic",
+        "moon run --target js examples/review"
+      ],
+      "registryExamplesMatched": true
+    },
+    {
+      "id": 7,
+      "status": "verified",
+      "currentJsTests": {
+        "total": 799,
+        "passed": 799,
+        "failed": 0
+      },
+      "unchangedCompiledSourceSha256": "8f8a7a4a692088457593c25282b64853d425ad934779edf5fd44f82ae371514c",
+      "fourTargetEvidence": "docs/acceptance-results.json",
+      "fullFourTargetEvidenceDate": "2026-11-19T02:22:00.962Z"
+    },
+    {
+      "id": 8,
+      "status": "verified",
+      "module": "sssssurf/dialnumber",
+      "version": "0.13.0",
+      "installationDate": "2026-11-26T12:33:41.470Z",
+      "installedSource": "registry",
+      "registryChecksumMatches": true,
+      "sourceFilesCompared": 50,
+      "record": "docs/published-consumer-results.json"
+    },
+    {
+      "id": 9,
+      "status": "verified",
+      "projectLicense": "Apache-2.0",
+      "osiApproval": "https://opensource.org/license/apache-2.0",
+      "evidence": [
+        "LICENSE",
+        "THIRD_PARTY_NOTICES.md",
+        "licenses/libphonenumber-js-MIT.txt"
+      ]
+    }
+  ]
+}

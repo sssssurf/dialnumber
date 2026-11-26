@@ -1,10 +1,16 @@
 # Acceptance status
 
-Updated: 2026-11-19. Current version: 0.13.0.
+Updated: 2026-11-26. Current version: 0.13.0.
 
 The November submission materials are in 十一月验收.md. They identify the
 current maintenance work against the 0.12.0 baseline and link measured
 verification and publication results. Organizer review is pending.
+
+The nine-point acceptance guide supplied on November 26 requires no further
+form before acceptance for approved applicants: continue development and keep
+the corresponding work on GitHub. The proposal and this evidence are reference
+documents, not an additional form-submission requirement. The compiler floor
+in that guide is moonc 0.10.16; the measured local toolchain is v0.10.21.
 
 - Application review: passed, as confirmed by the participant's organizer email.
 - Formal acceptance of the October 0.8.1 submission: **rejected**. The organizer
@@ -18,8 +24,9 @@ verification and publication results. Organizer review is pending.
   documentation, benchmark and package checks.
 - Publication, registry dependency and example output are recorded in
   published-consumer-results.json for the current version.
-- Supplement/re-review: not submitted by this tool. The organizer must decide
-  whether the post-deadline repairs may be considered; no final approval is claimed.
+- Current acceptance workflow: maintain the public repository for review after
+  application approval. Historical October rejection is retained; no later
+  organizer approval is inferred from engineering checks or the general guide.
 
 The current reference coverage has 134 original Google Java scenarios, including
 119 phone workflows, three rejected inputs, six comparisons and six typing traces; 2,299 JavaScript

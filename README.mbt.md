@@ -1,5 +1,8 @@
 # dialnumber
 
+Acceptance guide (2026-11-26): approved applicants do not need another
+form before acceptance. Keep the work on GitHub. The [nine-point checklist](docs/十一月验收.md#九项验收指南对照) links the compiler, CI, examples, tests, publication and license evidence.
+
 Version **0.13.0** adds last-digit deletion to incremental formatting, reuses
 parsed plan rules and indexes fixed metadata. Human-input parsing rejects raw
 strings above 250 UTF-16 units, matching original Google Java. See the
