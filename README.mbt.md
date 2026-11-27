@@ -1,7 +1,10 @@
 # dialnumber
 
-Acceptance guide (2026-11-26): approved applicants do not need another
-form before acceptance. Keep the work on GitHub. The [nine-point checklist](docs/十一月验收.md#九项验收指南对照) links the compiler, CI, examples, tests, publication and license evidence.
+Acceptance requires moonc `1.0.0-rc1` or newer. The November 30, 23:59 repository
+snapshot is reviewed in the first week of December. Approved applicants can
+keep their work on GitHub without filing another form. See the
+[nine-point checklist](docs/十一月验收.md#九项验收指南对照) and the
+[official toolchain download](https://www.moonbitlang.com/download/).
 
 Version **0.13.0** adds last-digit deletion to incremental formatting, reuses
 parsed plan rules and indexes fixed metadata. Human-input parsing rejects raw

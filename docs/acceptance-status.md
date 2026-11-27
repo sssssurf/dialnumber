@@ -1,16 +1,15 @@
 # Acceptance status
 
-Updated: 2026-11-26. Current version: 0.13.0.
+Updated on 2026-11-27 for version 0.13.0.
 
 The November submission materials are in 十一月验收.md. They identify the
 current maintenance work against the 0.12.0 baseline and link measured
 verification and publication results. Organizer review is pending.
 
-The nine-point acceptance guide supplied on November 26 requires no further
-form before acceptance for approved applicants: continue development and keep
-the corresponding work on GitHub. The proposal and this evidence are reference
-documents, not an additional form-submission requirement. The compiler floor
-in that guide is moonc 0.10.16; the measured local toolchain is v0.10.21.
+The November 27 update requires moonc 1.0.0-rc1 or newer. Review will take place
+in the first week of December and use the November 30, 23:59 GitHub snapshot.
+Approved applicants keep their work on GitHub without filing another form.
+The current compiler and verification evidence is in 十一月验收.md.
 
 - Application review: passed, as confirmed by the participant's organizer email.
 - Formal acceptance of the October 0.8.1 submission: **rejected**. The organizer

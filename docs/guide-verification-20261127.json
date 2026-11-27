@@ -1,0 +1,144 @@
+{
+  "schema": 1,
+  "date": "2026-11-27",
+  "module": "sssssurf/dialnumber",
+  "version": "0.13.0",
+  "guideSource": "Updated acceptance guide supplied by the participant on 2026-11-27",
+  "repositorySnapshotCutoff": "2026-11-30 23:59",
+  "organizerReviewWindow": "First week of December 2026",
+  "formPolicy": "Approved applicants keep their work on GitHub without filing another form before acceptance.",
+  "localToolchain": {
+    "moon": "0.1.20261126",
+    "moonc": "v1.0.0-rc1+3c0520448",
+    "moonrun": "0.1.20261126"
+  },
+  "officialWindowsArchiveSha256": "6f2d0b32a2327decbcee14b39bd037c831ab055b6faf5bb9d1afe5db28fda0ab",
+  "criteria": [
+    {
+      "id": 1,
+      "status": "verified",
+      "evidence": [
+        "moon.mod",
+        "MoonBit runtime and CLI source"
+      ],
+      "measuredMoonc": "v1.0.0-rc1+3c0520448",
+      "requiredMooncMinimum": "1.0.0-rc1",
+      "gate": "node scripts/check-compiler.mjs"
+    },
+    {
+      "id": 2,
+      "status": "verified",
+      "repository": "https://github.com/sssssurf/dialnumber",
+      "publicRepositoryApiCheck": true
+    },
+    {
+      "id": 3,
+      "status": "verified",
+      "evidence": [
+        "documented runtime modules",
+        "public API regression examples",
+        "core tests"
+      ],
+      "scope": "Declared functionality with published limitations; not a claim of universal reference parity."
+    },
+    {
+      "id": 4,
+      "status": "verified",
+      "command": "node scripts/check-docs.mjs",
+      "documentedCommandSnapshots": 13
+    },
+    {
+      "id": 5,
+      "status": "verified",
+      "evidence": [
+        ".github/workflows/ci.yml"
+      ],
+      "latestCi": "https://github.com/sssssurf/dialnumber/actions/workflows/ci.yml",
+      "targets": [
+        "js",
+        "wasm",
+        "wasm-gc",
+        "native"
+      ],
+      "previousRc1Run": "https://github.com/sssssurf/dialnumber/actions/runs/45822176377"
+    },
+    {
+      "id": 6,
+      "status": "verified",
+      "commands": [
+        "moon run --target js examples/basic",
+        "moon run --target js examples/review"
+      ],
+      "registryExamplesMatched": true
+    },
+    {
+      "id": 7,
+      "status": "verified",
+      "currentJsTests": {
+        "total": 799,
+        "passed": 799,
+        "failed": 0
+      },
+      "unchangedCompiledSourceSha256": "8f8a7a4a692088457593c25282b64853d425ad934779edf5fd44f82ae371514c",
+      "fourTargetEvidence": "docs/acceptance-results.json",
+      "fullFourTargetEvidenceDate": "2026-11-19T02:22:00.962Z",
+      "rc1LocalTargets": [
+        {
+          "target": "js",
+          "check": "passed",
+          "build": "passed",
+          "tests": {
+            "total": 799,
+            "passed": 799,
+            "failed": 0
+          }
+        },
+        {
+          "target": "wasm",
+          "check": "passed",
+          "build": "passed",
+          "tests": {
+            "total": 799,
+            "passed": 799,
+            "failed": 0
+          }
+        },
+        {
+          "target": "wasm-gc",
+          "check": "passed",
+          "build": "passed",
+          "tests": {
+            "total": 799,
+            "passed": 799,
+            "failed": 0
+          }
+        }
+      ],
+      "localCommand": "node scripts/acceptance.mjs --targets js,wasm,wasm-gc --skip-bench"
+    },
+    {
+      "id": 8,
+      "status": "verified",
+      "module": "sssssurf/dialnumber",
+      "version": "0.13.0",
+      "installationDate": "2026-11-27T09:45:37.966Z",
+      "installedSource": "registry",
+      "registryChecksumMatches": true,
+      "sourceFilesCompared": 50,
+      "record": "docs/published-consumer-results.json",
+      "registryIndexSha256": "c8f808a99fd7aea93c8714ebe347b56d50c82093ede2f02a6df050abc36b793b",
+      "compiler": "v1.0.0-rc1+3c0520448"
+    },
+    {
+      "id": 9,
+      "status": "verified",
+      "projectLicense": "Apache-2.0",
+      "osiApproval": "https://opensource.org/license/apache-2.0",
+      "evidence": [
+        "LICENSE",
+        "THIRD_PARTY_NOTICES.md",
+        "licenses/libphonenumber-js-MIT.txt"
+      ]
+    }
+  ]
+}
