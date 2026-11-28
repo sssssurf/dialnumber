@@ -302,21 +302,49 @@ moon add sssssurf/dialnumber
 
 ## Quick start
 
-```moonbit nocheck
-///|
-let pn = @dialnumber.parse("011 44 20 7946 0958", "US")
+For a clean project, pin the published version:
 
-///|
-match pn {
-  Some(n) => {
-    @dialnumber.format_e164(n)           // "+442079460958"
-    @dialnumber.format_national(n, "GB") // Some("020 7946 0958")
-    @dialnumber.is_possible(n)           // true
-    @dialnumber.is_valid(n)              // true
-    @dialnumber.region_of_number(n)      // Some("GB")
-  }
-  None => ()
+```bash
+moon new dialnumber-demo --user example
+cd dialnumber-demo
+moon add sssssurf/dialnumber@0.13.0
+```
+
+Replace `cmd/main/moon.pkg` with:
+
+```text
+import {
+  "sssssurf/dialnumber",
 }
+
+pkgtype(kind: "executable")
+```
+
+Replace `cmd/main/main.mbt` with:
+
+```moonbit nocheck
+fn main {
+  match @dialnumber.parse("011 44 20 7946 0958", "US") {
+    Some(number) => {
+      println(@dialnumber.format_e164(number))
+      println(@dialnumber.format_national(number, "GB").unwrap())
+      println(@dialnumber.is_possible(number))
+      println(@dialnumber.is_valid(number))
+      println(@dialnumber.region_of_number(number).unwrap())
+    }
+    None => println("Could not parse the number")
+  }
+}
+```
+
+Run `moon run --target js cmd/main` from the project root. Expected output:
+
+```text
++442079460958
+020 7946 0958
+true
+true
+GB
 ```
 
 ## Command line
