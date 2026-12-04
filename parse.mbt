@@ -180,6 +180,71 @@ fn strip_national_prefix(r : Region, digits : String) -> String {
 }
 
 ///|
+/// Resolve a domestic subscriber within its calling plan. A complete valid
+/// NSN takes precedence over changes meant for an incomplete local spelling.
+fn domestic_nsn(region : Region, digits : String) -> String {
+  let cc = region.calling_code
+  if is_valid(PhoneNumber::new(cc, digits)) {
+    return digits
+  }
+  let calling_code = cc.to_string()
+  if starts_with(digits, calling_code) {
+    let rest = drop(digits, calling_code.length()).unwrap()
+    let candidate = strip_national_prefix(region, rest)
+    if is_valid(PhoneNumber::new(cc, candidate)) {
+      return candidate
+    }
+  }
+  let candidate = strip_national_prefix(region, digits)
+  if is_valid(PhoneNumber::new(cc, candidate)) {
+    return candidate
+  }
+  // A hint may refer to a territory that shares its plan. A shorter local
+  // number can use territory rules. A full number can use the primary trunk
+  // rule when the territory's own length guard rejects it.
+  if region_by_calling_code(cc) is Some(code) &&
+    code != region.code &&
+    find_region(code) is Some(primary) {
+    let shared = strip_national_prefix(primary, digits)
+    if is_valid(PhoneNumber::new(cc, shared)) {
+      return shared
+    }
+  }
+  candidate
+}
+
+///|
+fn parse_global_digits(digits : String, extension : String) -> PhoneNumber? {
+  guard split_global_digits(digits) is Some((cc, nsn)) else { return None }
+  Some({
+    country_code: cc,
+    national_number: normalize_international_nsn(cc, nsn),
+    extension,
+  })
+}
+
+///|
+fn international_dialout(
+  region : Region,
+  digits : String,
+  extension : String,
+) -> PhoneNumber? {
+  if region.idd_pattern == "" {
+    return None
+  }
+  match
+    match_national_prefix(
+      region.idd_pattern,
+      digits,
+      cached=Some(region.idd_rule),
+    ) {
+    Some(prefix) if prefix.end > 0 =>
+      parse_global_digits(drop(digits, prefix.end).unwrap(), extension)
+    _ => None
+  }
+}
+
+///|
 /// Parse a number written in any of the accepted shapes.
 ///
 /// `default_region` is the ISO 3166-1 alpha-2 code the number should be read in
@@ -196,78 +261,34 @@ pub fn parse(input : String, default_region : String) -> PhoneNumber? {
   if cs.length() == 0 {
     return None
   }
-  let mut start = 0
-  let mut international = false
-  if cs[0] == '+' {
-    international = true
-    start = 1
-  }
+  let international = cs[0] == '+'
+  let start = if international { 1 } else { 0 }
   let body_text = slice(cs, start, cs.length() - start)
   if !digits_and_separators(body_text) {
     return None
   }
-  let mut body = digits_of(body_text)
+  let body = digits_of(body_text)
   if body == "" {
     return None
   }
-  // A `+`-less number may still be international: strip the region's dial-out
-  // prefix when what follows begins a known calling code.
-  if !international && default_region != "" {
-    match find_region(default_region) {
-      Some(r) =>
-        if r.idd_pattern != "" {
-          match
-            match_national_prefix(r.idd_pattern, body, cached=Some(r.idd_rule)) {
-            Some(prefix) if prefix.end > 0 =>
-              match drop(body, prefix.end) {
-                Some(after) =>
-                  if after != "" && country_code_prefix(after) is Some(_) {
-                    international = true
-                    body = after
-                  }
-                None => ()
-              }
-            _ => ()
-          }
-        }
-      None => ()
-    }
-  }
   if international {
-    match split_global_digits(body) {
-      Some((cc, nsn)) =>
-        return Some({
-          country_code: cc,
-          national_number: normalize_international_nsn(cc, nsn),
-          extension: ext,
-        })
-      None => return None
-    }
+    return parse_global_digits(body, ext)
   }
-  match find_region(default_region) {
-    None => None
-    Some(r) => {
-      // Without '+', an explicitly written domestic country code is accepted
-      // only when removing it improves an invalid original into a valid number.
-      if !is_valid(PhoneNumber::new(r.calling_code, body)) &&
-        starts_with(body, r.calling_code.to_string()) {
-        let rest = drop(body, r.calling_code.to_string().length()).unwrap()
-        let candidate = strip_national_prefix(r, rest)
-        if is_valid(PhoneNumber::new(r.calling_code, candidate)) {
-          return Some({
-            country_code: r.calling_code,
-            national_number: candidate,
-            extension: ext,
-          })
-        }
-      }
-      let nsn = strip_national_prefix(r, body)
-      Some({
-        country_code: r.calling_code,
-        national_number: nsn,
-        extension: ext,
-      })
-    }
+  guard find_region(default_region) is Some(region) else { return None }
+  let dialout = international_dialout(region, body, ext)
+  if dialout is Some(number) && is_valid(number) {
+    return dialout
+  }
+  let domestic : PhoneNumber = {
+    country_code: region.calling_code,
+    national_number: domestic_nsn(region, body),
+    extension: ext,
+  }
+  // Some published national service ranges start with an international
+  // dial-out prefix. Never replace a valid one with an invalid destination.
+  match dialout {
+    Some(_) if !is_valid(domestic) => dialout
+    _ => Some(domestic)
   }
 }
 

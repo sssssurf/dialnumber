@@ -4,6 +4,17 @@ All notable changes to this project are recorded here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project aims to
 follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.13.1] - 2026-12-04
+
+- Keep valid national service numbers whose opening digits resemble an
+  international dial-out prefix. A valid international destination still
+  takes priority when the prefix is present.
+- Preserve complete valid national numbers in shared calling plans and recover
+  valid trunk-prefixed numbers when the territory hint has a stricter rule.
+- Check that national display parses back to the same validated number and
+  extension. Fall back to the ungrouped national number if display grouping
+  changes its identity, as with some Gabon numbers.
+
 ## [0.13.0] - 2026-11-19
 
 - Add remove_last_digit to incremental formatting and retain the rendering until

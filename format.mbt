@@ -410,18 +410,30 @@ pub fn format_international(pn : PhoneNumber) -> String {
 }
 
 ///|
-/// Domestic representation, retaining the extension. A number with no matching
-/// format is left as its NSN; formatting must not fabricate a trunk prefix.
+/// Domestic representation, retaining the extension. For a valid geographic
+/// number, return a spelling that parses back to the same number in this
+/// region, or None if neither the normal display nor bare NSN is unambiguous.
+/// Region 001 is a display-only hint for non-geographic networks.
 pub fn format_national(pn : PhoneNumber, region : String) -> String? {
-  match format_national_base(pn, region) {
-    None => None
-    Some(base) => {
-      let prefix = match find_region(region) {
-        Some(r) => r.extension_prefix
-        None => " ext. "
-      }
-      Some(if pn.extension == "" { base } else { base + prefix + pn.extension })
+  guard format_national_base(pn, region) is Some(base) else { return None }
+  let extension = if pn.extension == "" {
+    ""
+  } else {
+    let prefix = match find_region(region) {
+      Some(r) => r.extension_prefix
+      None => " ext. "
     }
+    prefix + pn.extension
+  }
+  let formatted = base + extension
+  if region == "001" || !is_valid(pn) || parse(formatted, region) == Some(pn) {
+    return Some(formatted)
+  }
+  let ungrouped = pn.national_number + extension
+  if ungrouped != formatted && parse(ungrouped, region) == Some(pn) {
+    Some(ungrouped)
+  } else {
+    None
   }
 }
 

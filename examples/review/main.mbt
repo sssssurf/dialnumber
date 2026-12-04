@@ -9,6 +9,18 @@ fn main {
     "national_roundtrip: " +
     (@dialnumber.parse(national, "AR") == Some(mobile)).to_string(),
   )
+  let service = @dialnumber.parse("+359008000542591 x 0042", "").unwrap()
+  let displayed = @dialnumber.format_national(service, "BG").unwrap()
+  let restored = @dialnumber.parse_national(displayed, "BG").unwrap()
+  println("service_national: " + displayed)
+  println("service_restored_e164: " + @dialnumber.format_e164(restored))
+  println(
+    "service_restored_valid: " + @dialnumber.is_valid(restored).to_string(),
+  )
+  println(
+    "service_contact_match: " +
+    @dialnumber.is_number_match(service, restored).to_string(),
+  )
   println(
     "overflow_well_formed: " +
     @dialnumber.pattern_well_formed("a{4294967296}").to_string(),

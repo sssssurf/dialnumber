@@ -262,7 +262,7 @@ node scripts/check-docs.mjs
 ## Test summary
 
 ```text
-Total tests: 799, passed: 799, failed: 0.
+Total tests: 802, passed: 802, failed: 0.
 ```
 
 ## Verifying the documentation itself
@@ -277,8 +277,8 @@ text in this repository.
 ## Current audit checks and historical dates
 
 The original October check was recorded on 2026-10-27. This page's current
-literal output and test summary use the 2026-11-19 0.13.0 release. The toolchain
-is moon 0.1.20261117 and moonc v0.10.21+06da1ed44. The suite contains 799 tests.
+literal output and test summary use the 2026-12-04 0.13.1 release, checked with
+moon 0.1.20261126 and moonc v1.0.0-rc1+3c0520448.
 The independent JavaScript corpus and its 15 differing cases / 28 fields are
 recorded in compatibility.md. The original Java recording now has 134 scenarios;
 see google-compatibility.md. The old October/0.9.0 results are historical records,

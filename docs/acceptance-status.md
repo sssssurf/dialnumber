@@ -1,10 +1,11 @@
 # Acceptance status
 
-Updated on 2026-11-27 for version 0.13.0.
+Updated on 2026-12-04 for version 0.13.1.
 
-The November submission materials are in 十一月验收.md. They identify the
-current maintenance work against the 0.12.0 baseline and link measured
-verification and publication results. Organizer review is pending.
+The organizer rejected November formal acceptance because formatting a valid
+number nationally and parsing it again could change its identity or produce an
+invalid international number. Version 0.13.1 addresses that finding after the
+November snapshot. See [the review and repair record](十一月验收.md).
 
 The November 27 update requires moonc 1.0.0-rc1 or newer. Review will take place
 in the first week of December and use the November 30, 23:59 GitHub snapshot.
@@ -18,8 +19,8 @@ The current compiler and verification evidence is in 十一月验收.md.
 - Versions 0.9.0, 0.10.0 and 0.11.0 record work after the October deadline.
   Version 0.11.0 separates URI resolution from human-input normalization and
   exercises three round trips for all 1,132 plan examples.
-- Current engineering evidence: acceptance-results.json. All four targets pass
-  799 tests per target. The report records generator, integrity, example,
+- The 0.13.0 engineering record in acceptance-results.json covers four targets
+  with 799 tests per target. The report records generator, integrity, example,
   documentation, benchmark and package checks.
 - Publication, registry dependency and example output are recorded in
   published-consumer-results.json for the current version.

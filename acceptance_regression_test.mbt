@@ -175,3 +175,66 @@ test "plain number extension syntax does not swallow additional RFC parameters" 
     "42",
   )
 }
+
+///|
+test "national service numbers that start with dial-out prefixes preserve identity" {
+  for
+    (region, e164) in [
+      ("BG", "+359008000542591"),
+      ("PA", "+50700800038456"),
+      ("QA", "+97400800044989"),
+      ("TH", "+660018000006148"),
+    ] {
+    let original = @dialnumber.parse(e164, "").unwrap().with_extension("0042")
+    assert_true(@dialnumber.is_valid_in_region(original, region))
+    let domestic = @dialnumber.format_national(original, region).unwrap()
+    let restored = @dialnumber.parse_national(domestic, region).unwrap()
+    assert_true(@dialnumber.is_valid(restored))
+    assert_eq(@dialnumber.format_e164(restored), e164)
+    assert_eq(restored.extension, "0042")
+    assert_eq(
+      @dialnumber.is_number_match(original, restored),
+      @dialnumber.ExactMatch,
+    )
+  }
+  let international = @dialnumber.parse("+80012345678", "").unwrap()
+  assert_true(@dialnumber.is_valid(international))
+  assert_eq(@dialnumber.parse("00 800 12345678", "BG"), Some(international))
+}
+
+///|
+test "ambiguous Gabon trunk formatting preserves both original numbers" {
+  let legacy = @dialnumber.PhoneNumber::new(241, "2014669").with_extension(
+    "0042",
+  )
+  let current = @dialnumber.PhoneNumber::new(241, "02014669").with_extension(
+    "0042",
+  )
+  assert_true(@dialnumber.is_valid_in_region(legacy, "GA"))
+  assert_true(@dialnumber.is_valid_in_region(current, "GA"))
+  let legacy_display = @dialnumber.format_national(legacy, "GA").unwrap()
+  let current_display = @dialnumber.format_national(current, "GA").unwrap()
+  assert_true(legacy_display.has_prefix("2014669"))
+  assert_true(current_display.has_prefix("02 01 46 69"))
+  assert_eq(@dialnumber.parse(legacy_display, "GA"), Some(legacy))
+  assert_eq(@dialnumber.parse(current_display, "GA"), Some(current))
+  assert_eq(@dialnumber.format_e164(legacy), "+2412014669")
+  assert_eq(@dialnumber.format_e164(current), "+24102014669")
+}
+
+///|
+test "shared-plan territory hints preserve complete national numbers" {
+  for
+    (cc, nsn, primary, hints) in [
+      (1, "3100400", "CA", ["BB", "TC", "TT"]),
+      (44, "120462482", "GB", ["IM", "JE"]),
+      (61, "16303", "AU", ["CC", "CX"]),
+    ] {
+    let original = @dialnumber.PhoneNumber::new(cc, nsn)
+    assert_true(@dialnumber.is_valid_in_region(original, primary))
+    for hint in hints {
+      let display = @dialnumber.format_national(original, hint).unwrap()
+      assert_eq(@dialnumber.parse(display, hint), Some(original))
+    }
+  }
+}

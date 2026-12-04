@@ -6,10 +6,10 @@ keep their work on GitHub without filing another form. See the
 [nine-point checklist](docs/十一月验收.md#九项验收指南对照) and the
 [official toolchain download](https://www.moonbitlang.com/download/).
 
-Version **0.13.0** adds last-digit deletion to incremental formatting, reuses
-parsed plan rules and indexes fixed metadata. Human-input parsing rejects raw
-strings above 250 UTF-16 units, matching original Google Java. See the
-[November acceptance record](docs/十一月验收.md).
+Version **0.13.1** preserves valid service numbers that start with an
+international dial-out prefix and checks that national formatting preserves the
+original number and extension. See the
+[November review and December repair](docs/十一月验收.md).
 
 
 Version 0.9.0 repairs the formal acceptance findings received after the October
@@ -155,11 +155,16 @@ let gb = @dialnumber.PhoneNumber::new(44, "2079460958")
 @dialnumber.format_international(gb)         // "+44 20 7946 0958"
 ```
 
-Two rules make the output reproducible rather than plausible. A national
-rendering must read back as the same number in the same region — the generated
-tests assert exactly that for every fixed-line and mobile example — and the
-grouping comes from data, so a plan that changes its style changes with a data
-refresh.
+For a valid geographic number, `format_national` returns a spelling that
+parses back to the same number and extension in the supplied region. It tries
+the plan's grouped display, then the ungrouped national number. It returns
+`None` if neither is unambiguous or the region uses another calling code. The
+`001` non-geographic display requires its calling code to parse.
+
+For example, the Bulgarian service number `+359008000542591` formats as
+`008000542591` and parses back to its original value in `BG`. An international
+dial-out prefix still selects a valid international destination, such as
+`00 800 12345678`.
 
 National parsing executes the metadata's capture-based prefix transforms in all
 32 plans that publish them. Argentina's `011 15-2345-6789` becomes
@@ -307,7 +312,7 @@ For a clean project, pin the published version:
 ```bash
 moon new dialnumber-demo --user example
 cd dialnumber-demo
-moon add sssssurf/dialnumber@0.13.0
+moon add sssssurf/dialnumber@0.13.1
 ```
 
 Replace `cmd/main/moon.pkg` with:
@@ -443,7 +448,7 @@ Formatting and `tel:` URIs:
 | --- | --- |
 | `format_e164(pn)` | `+8613123456789` |
 | `format_international(pn)` | `+86 131 2345 6789`, grouped by the plan |
-| `format_national(pn, region)` | trunk prefix plus grouped national number |
+| `format_national(pn, region)` | round-trippable national display for valid geographic numbers, when available |
 | `format_dialling(pn, from_region)` | `011 442079460958`, or the national form at home |
 | `format_rfc3966(pn)` | `tel:+8613123456789;ext=42` |
 | `parse_tel_uri(uri)` | parse and resolve a `tel:` URI |
@@ -506,7 +511,7 @@ regression shows up as a number, not as an opinion.
 
 ## Tests
 
-799 tests cover the public API, the pattern engine, the formatting rules, the
+802 tests cover the public API, the pattern engine, the formatting rules, the
 generated table, the `tel:` grammar, the invariants of random input, and
 robustness against malformed input. The bulk of them are generated from the same
 data the library ships, so a data refresh grows the suite with it:
