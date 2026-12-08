@@ -1,11 +1,13 @@
 # Acceptance status
 
-Updated on 2026-12-04 for version 0.13.1.
+Updated on 2026-12-08 for version 0.13.2.
 
 The organizer rejected November formal acceptance because formatting a valid
 number nationally and parsing it again could change its identity or produce an
-invalid international number. Version 0.13.1 addresses that finding after the
-November snapshot. See [the review and repair record](十一月验收.md).
+invalid international number. Version 0.13.1 addressed that finding after the
+November snapshot. Version 0.13.2 adds continuous checks across all numbering
+regions and preserves national round trips with long extensions. See
+[the review and repair record](十一月验收.md).
 
 The November 27 update requires moonc 1.0.0-rc1 or newer. Review will take place
 in the first week of December and use the November 30, 23:59 GitHub snapshot.

@@ -6,10 +6,9 @@ keep their work on GitHub without filing another form. See the
 [nine-point checklist](docs/十一月验收.md#九项验收指南对照) and the
 [official toolchain download](https://www.moonbitlang.com/download/).
 
-Version **0.13.1** preserves valid service numbers that start with an
-international dial-out prefix and checks that national formatting preserves the
-original number and extension. See the
-[November review and December repair](docs/十一月验收.md).
+Version **0.13.2** preserves extensions near the parser's input limit and adds
+seeded national round-trip checks for all 245 regions to CI. See the
+[November review and December repairs](docs/十一月验收.md).
 
 
 Version 0.9.0 repairs the formal acceptance findings received after the October
@@ -153,9 +152,10 @@ let gb = @dialnumber.PhoneNumber::new(44, "2079460958")
 
 For a valid geographic number, `format_national` returns a spelling that
 parses back to the same number and extension in the supplied region. It tries
-the plan's grouped display, then the ungrouped national number. It returns
-`None` if neither is unambiguous or the region uses another calling code. The
-`001` non-geographic display requires its calling code to parse.
+the plan's grouped display, then the ungrouped national number, with a compact
+`x` extension marker where needed. It returns `None` if no supported spelling
+round-trips or the region uses another calling code. The `001` non-geographic
+display requires its calling code to parse.
 
 For example, the Bulgarian service number `+359008000542591` formats as
 `008000542591` and parses back to its original value in `BG`. An international
@@ -306,7 +306,7 @@ For a clean project, pin the published version:
 ```bash
 moon new dialnumber-demo --user example
 cd dialnumber-demo
-moon add sssssurf/dialnumber@0.13.1
+moon add sssssurf/dialnumber@0.13.2
 ```
 
 Replace `cmd/main/moon.pkg` with:
@@ -505,7 +505,7 @@ regression shows up as a number, not as an opinion.
 
 ## Tests
 
-802 tests cover the public API, the pattern engine, the formatting rules, the
+803 tests cover the public API, the pattern engine, the formatting rules, the
 generated table, the `tel:` grammar, the invariants of random input, and
 robustness against malformed input. The bulk of them are generated from the same
 data the library ships, so a data refresh grows the suite with it:

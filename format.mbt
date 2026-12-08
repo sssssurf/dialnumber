@@ -412,7 +412,7 @@ pub fn format_international(pn : PhoneNumber) -> String {
 ///|
 /// Domestic representation, retaining the extension. For a valid geographic
 /// number, return a spelling that parses back to the same number in this
-/// region, or None if neither the normal display nor bare NSN is unambiguous.
+/// region, or None if no supported national spelling can round-trip.
 /// Region 001 is a display-only hint for non-geographic networks.
 pub fn format_national(pn : PhoneNumber, region : String) -> String? {
   guard format_national_base(pn, region) is Some(base) else { return None }
@@ -431,10 +431,17 @@ pub fn format_national(pn : PhoneNumber, region : String) -> String? {
   }
   let ungrouped = pn.national_number + extension
   if ungrouped != formatted && parse(ungrouped, region) == Some(pn) {
-    Some(ungrouped)
-  } else {
-    None
+    return Some(ungrouped)
   }
+  if pn.extension != "" {
+    // The compact extension marker can fit under the parse input limit when
+    // the localized marker would make even the ungrouped string too long.
+    let compact = pn.national_number + "x" + pn.extension
+    if compact != ungrouped && parse(compact, region) == Some(pn) {
+      return Some(compact)
+    }
+  }
+  None
 }
 
 ///|

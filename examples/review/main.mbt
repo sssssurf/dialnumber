@@ -21,6 +21,12 @@ fn main {
     "service_contact_match: " +
     @dialnumber.is_number_match(service, restored).to_string(),
   )
+  let long = @dialnumber.parse("+12015550123x" + "0".repeat(236) + "7", "").unwrap()
+  let compact = @dialnumber.format_national(long, "US").unwrap()
+  println(
+    "long_extension_roundtrip: " +
+    (@dialnumber.parse_national(compact, "US") == Some(long)).to_string(),
+  )
   println(
     "overflow_well_formed: " +
     @dialnumber.pattern_well_formed("a{4294967296}").to_string(),

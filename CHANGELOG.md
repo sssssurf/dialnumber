@@ -4,6 +4,14 @@ All notable changes to this project are recorded here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project aims to
 follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.13.2] - 2026-12-08
+
+- Preserve extensions near the parser's input limit in national displays. Use
+  the compact `x` marker when the preferred national spelling cannot round-trip.
+- Test national render, reparse and exact matching with seeded numbering-plan
+  samples across all 245 regions and shared country-code hints in CI.
+- Skip redundant validity checks when a prefix rule leaves digits unchanged.
+
 ## [0.13.1] - 2026-12-04
 
 - Keep valid national service numbers whose opening digits resemble an

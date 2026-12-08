@@ -80,7 +80,7 @@ fn normalize_international_nsn(cc : Int32, nsn : String) -> String {
       match find_region(code) {
         Some(r) => {
           let candidate = strip_national_prefix(r, nsn)
-          if is_valid(PhoneNumber::new(cc, candidate)) {
+          if candidate != nsn && is_valid(PhoneNumber::new(cc, candidate)) {
             candidate
           } else {
             nsn
@@ -196,7 +196,7 @@ fn domestic_nsn(region : Region, digits : String) -> String {
     }
   }
   let candidate = strip_national_prefix(region, digits)
-  if is_valid(PhoneNumber::new(cc, candidate)) {
+  if candidate != digits && is_valid(PhoneNumber::new(cc, candidate)) {
     return candidate
   }
   // A hint may refer to a territory that shares its plan. A shorter local
@@ -206,7 +206,9 @@ fn domestic_nsn(region : Region, digits : String) -> String {
     code != region.code &&
     find_region(code) is Some(primary) {
     let shared = strip_national_prefix(primary, digits)
-    if is_valid(PhoneNumber::new(cc, shared)) {
+    if shared != digits &&
+      shared != candidate &&
+      is_valid(PhoneNumber::new(cc, shared)) {
       return shared
     }
   }

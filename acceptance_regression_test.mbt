@@ -238,3 +238,15 @@ test "shared-plan territory hints preserve complete national numbers" {
     }
   }
 }
+
+///|
+test "national formatting keeps extensions near the parser input limit" {
+  let extension = "0".repeat(236) + "7"
+  let original = @dialnumber.parse("+12015550123x" + extension, "").unwrap()
+  assert_eq(original.extension, extension)
+  assert_true(@dialnumber.is_valid(original))
+  let rendered = @dialnumber.format_national(original, "US").unwrap()
+  assert_eq(rendered, "2015550123x" + extension)
+  assert_eq(@dialnumber.parse_national(rendered, "US"), Some(original))
+  assert_eq(@dialnumber.format_dialling(original, "US"), Some(rendered))
+}

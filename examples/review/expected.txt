@@ -6,6 +6,7 @@ service_national: 008000542591 ext. 0042
 service_restored_e164: +359008000542591
 service_restored_valid: true
 service_contact_match: exact
+long_extension_roundtrip: true
 overflow_well_formed: false
 overflow_matches_empty: false
 uppercase_mandatory_rejected: true
