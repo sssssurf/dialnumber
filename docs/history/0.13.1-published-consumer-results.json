@@ -1,0 +1,120 @@
+{
+  "date": "2026-12-04T11:35:39.697Z",
+  "module": "sssssurf/dialnumber",
+  "version": "0.13.1",
+  "source": "Mooncakes registry dependency in a separate module; no local path override",
+  "status": "passed",
+  "resolvedVersion": "0.13.1",
+  "output": [
+    "e164: +442079460958",
+    "valid: true",
+    "network_region: 001",
+    "network_valid: true",
+    "different_country_match: none",
+    "as_you_type: 020 7946 0958",
+    "numeric_context: +4930123456",
+    "explicit_authority: +12015550123"
+  ],
+  "reviewOutput": [
+    "argentina_e164: +5491123456789",
+    "argentina_valid: true",
+    "argentina_national: 011 15-2345-6789",
+    "national_roundtrip: true",
+    "service_national: 008000542591 ext. 0042",
+    "service_restored_e164: +359008000542591",
+    "service_restored_valid: true",
+    "service_contact_match: exact",
+    "overflow_well_formed: false",
+    "overflow_matches_empty: false",
+    "uppercase_mandatory_rejected: true",
+    "duplicate_parameter_rejected: true",
+    "carrier_idd_e164: +442079460958",
+    "extension_display: +44 20 7946 0958 x0042",
+    "unassigned_length_possible: true",
+    "canada_local_uan_valid: true",
+    "context_does_not_dial_out: true",
+    "global_uri_not_rewritten: true",
+    "canonical_tel_parameters: tel:+442079460958;isub=A[8];route=a%2Bb",
+    "network_international: +800 1234 5678 ext. 0042",
+    "network_national: 1234 5678 ext. 0042",
+    "network_typing: +800 1234 5678",
+    "network_backspace: +800 1234 567",
+    "over_limit_input_rejected: true",
+    "network_local_possible: true"
+  ],
+  "installedDependency": {
+    "name": "sssssurf/dialnumber",
+    "version": "0.13.1",
+    "source": {
+      "kind": "registry"
+    },
+    "workspace_member": false
+  },
+  "archiveSha256": "debf831fb3e54835cd7a59ae49f80d31db42ce2bbcbf93264e1dc2ce406a1c36",
+  "registryChecksumMatches": true,
+  "sourceFilesCompared": 50,
+  "licenseFilesCompared": [
+    "LICENSE",
+    "THIRD_PARTY_NOTICES.md",
+    "licenses/libphonenumber-js-MIT.txt"
+  ],
+  "compiledSourceSha256": "e7d95f3dadc511557278c442d0f46f58206d2f69fad5b986b353a9b7f372e7a0",
+  "releaseCodeCommit": "4575f8748d78e00323a8a87439189fd901e8eac8",
+  "releaseCodeCi": "https://github.com/sssssurf/dialnumber/actions/runs/47326419698",
+  "releaseCodeCiStatus": "success",
+  "ciJobs": [
+    {
+      "name": "build-matrix (native)",
+      "id": 145018610187,
+      "status": "success",
+      "url": "https://github.com/sssssurf/dialnumber/actions/runs/47326419698/job/145018610187"
+    },
+    {
+      "name": "build-matrix (wasm)",
+      "id": 145018610358,
+      "status": "success",
+      "url": "https://github.com/sssssurf/dialnumber/actions/runs/47326419698/job/145018610358"
+    },
+    {
+      "name": "build-matrix (wasm-gc)",
+      "id": 145018610359,
+      "status": "success",
+      "url": "https://github.com/sssssurf/dialnumber/actions/runs/47326419698/job/145018610359"
+    },
+    {
+      "name": "test",
+      "id": 145018610360,
+      "status": "success",
+      "url": "https://github.com/sssssurf/dialnumber/actions/runs/47326419698/job/145018610360"
+    },
+    {
+      "name": "benchmarks",
+      "id": 145018610758,
+      "status": "success",
+      "url": "https://github.com/sssssurf/dialnumber/actions/runs/47326419698/job/145018610758"
+    }
+  ],
+  "compiler": "v1.0.0-rc1+3c0520448",
+  "checks": {
+    "js": {
+      "check": "passed",
+      "build": "passed",
+      "testsPassed": 802
+    },
+    "wasm": {
+      "check": "passed",
+      "build": "passed",
+      "testsPassed": 802
+    },
+    "wasm-gc": {
+      "check": "passed",
+      "build": "passed",
+      "testsPassed": 802
+    },
+    "native": {
+      "check": "passed",
+      "build": "passed",
+      "testsPassed": 802
+    }
+  }
+}

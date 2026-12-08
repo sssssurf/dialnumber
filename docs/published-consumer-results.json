@@ -1,10 +1,10 @@
 {
-  "date": "2026-12-04T11:35:39.697Z",
+  "date": "2026-12-08T00:39:06.486Z",
   "module": "sssssurf/dialnumber",
-  "version": "0.13.1",
+  "version": "0.13.2",
   "source": "Mooncakes registry dependency in a separate module; no local path override",
   "status": "passed",
-  "resolvedVersion": "0.13.1",
+  "resolvedVersion": "0.13.2",
   "output": [
     "e164: +442079460958",
     "valid: true",
@@ -24,6 +24,7 @@
     "service_restored_e164: +359008000542591",
     "service_restored_valid: true",
     "service_contact_match: exact",
+    "long_extension_roundtrip: true",
     "overflow_well_formed: false",
     "overflow_matches_empty: false",
     "uppercase_mandatory_rejected: true",
@@ -44,13 +45,13 @@
   ],
   "installedDependency": {
     "name": "sssssurf/dialnumber",
-    "version": "0.13.1",
+    "version": "0.13.2",
     "source": {
       "kind": "registry"
     },
     "workspace_member": false
   },
-  "archiveSha256": "debf831fb3e54835cd7a59ae49f80d31db42ce2bbcbf93264e1dc2ce406a1c36",
+  "archiveSha256": "3b72ecd72f6ae4a6eea4bdd77611a12ed0ffb011683752c90e3271fe421c475c",
   "registryChecksumMatches": true,
   "sourceFilesCompared": 50,
   "licenseFilesCompared": [
@@ -58,63 +59,69 @@
     "THIRD_PARTY_NOTICES.md",
     "licenses/libphonenumber-js-MIT.txt"
   ],
-  "compiledSourceSha256": "e7d95f3dadc511557278c442d0f46f58206d2f69fad5b986b353a9b7f372e7a0",
-  "releaseCodeCommit": "4575f8748d78e00323a8a87439189fd901e8eac8",
-  "releaseCodeCi": "https://github.com/sssssurf/dialnumber/actions/runs/47326419698",
+  "additionalFilesCompared": [
+    "scripts/check-national-roundtrips.mjs",
+    "data/numbering-plans.json",
+    "examples/review/expected.txt"
+  ],
+  "compiledSourceSha256": "13d6c58506dfc0a166e17a6698cc076627262291520caf7db77beb9a2ae27ef8",
+  "releaseCodeCommit": "bdc20562b946545a2efe2a0ece9ed2d1d5feb0bf",
+  "releaseCodeCi": "https://github.com/sssssurf/dialnumber/actions/runs/47955278015",
   "releaseCodeCiStatus": "success",
   "ciJobs": [
     {
-      "name": "build-matrix (native)",
-      "id": 145018610187,
-      "status": "success",
-      "url": "https://github.com/sssssurf/dialnumber/actions/runs/47326419698/job/145018610187"
-    },
-    {
       "name": "build-matrix (wasm)",
-      "id": 145018610358,
+      "id": 147103542252,
       "status": "success",
-      "url": "https://github.com/sssssurf/dialnumber/actions/runs/47326419698/job/145018610358"
-    },
-    {
-      "name": "build-matrix (wasm-gc)",
-      "id": 145018610359,
-      "status": "success",
-      "url": "https://github.com/sssssurf/dialnumber/actions/runs/47326419698/job/145018610359"
+      "url": "https://github.com/sssssurf/dialnumber/actions/runs/47955278015/job/147103542252"
     },
     {
       "name": "test",
-      "id": 145018610360,
+      "id": 147103542559,
       "status": "success",
-      "url": "https://github.com/sssssurf/dialnumber/actions/runs/47326419698/job/145018610360"
+      "url": "https://github.com/sssssurf/dialnumber/actions/runs/47955278015/job/147103542559"
+    },
+    {
+      "name": "build-matrix (native)",
+      "id": 147103542698,
+      "status": "success",
+      "url": "https://github.com/sssssurf/dialnumber/actions/runs/47955278015/job/147103542698"
     },
     {
       "name": "benchmarks",
-      "id": 145018610758,
+      "id": 147103542763,
       "status": "success",
-      "url": "https://github.com/sssssurf/dialnumber/actions/runs/47326419698/job/145018610758"
+      "url": "https://github.com/sssssurf/dialnumber/actions/runs/47955278015/job/147103542763"
+    },
+    {
+      "name": "build-matrix (wasm-gc)",
+      "id": 147103542792,
+      "status": "success",
+      "url": "https://github.com/sssssurf/dialnumber/actions/runs/47955278015/job/147103542792"
     }
   ],
-  "compiler": "v1.0.0-rc1+3c0520448",
+  "consumerCompiler": "v1.0.0-rc1+3c0520448",
+  "ciCompiler": "v1.0.0-rc2+ca74ebe6d",
   "checks": {
     "js": {
       "check": "passed",
       "build": "passed",
-      "testsPassed": 802
+      "testsPassed": 803
     },
     "wasm": {
       "check": "passed",
       "build": "passed",
-      "testsPassed": 802
+      "testsPassed": 803
     },
     "wasm-gc": {
       "check": "passed",
       "build": "passed",
-      "testsPassed": 802
+      "testsPassed": 803
     },
     "native": {
       "check": "passed",
       "build": "passed",
-      "testsPassed": 802
+      "testsPassed": 803
     }
   }
 }
